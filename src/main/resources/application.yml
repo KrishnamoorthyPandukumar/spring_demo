@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost/newtglobal
+    username: postgres
+    password: password
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        envers:
+          default_schema: audit
+    show-sql: true
+    ddl-auto: validate
+    format_sql: true
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://localhost/newtglobal
+    user: postgres
+    password: password
+    baseline-on-migrate: true
+
+server:
+  port: 8182
+
+logging.level.org.hibernate.SQL: DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+spring.servlet.multipart.max-file-size: 128MB
+spring.servlet.multipart.max-request-size: 128MB
+spring.servlet.multipart.enabled: true
